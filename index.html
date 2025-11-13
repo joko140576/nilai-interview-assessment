@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penilaian Karyawan</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --success-color: #2ecc71;
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: none;
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 15px 20px;
+        }
+        
+        .section-title {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .rating-input {
+            width: 80px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .rating-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 30px;
+            font-weight: bold;
+        }
+        
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        
+        .rating-hint {
+            font-size: 0.875rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h2 class="mb-0"><i class="fas fa-clipboard-check me-2"></i>Form Penilaian Assessment pegawai</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="penilaianForm">
+                            <!-- Section 1: Biodata -->
+                            <div class="mb-5">
+                                <h3 class="section-title">Biodata Karyawan</h3>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="nama" class="form-label required">Nama</label>
+                                        <input type="text" class="form-control" id="nama" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="npp" class="form-label required">NPP</label>
+                                        <input type="text" class="form-control" id="npp" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="jabatan" class="form-label required">Jabatan</label>
+                                        <select class="form-select" id="jabatan" required>
+                                            <option value="" selected disabled>Pilih Jabatan</option>
+                                            <option value="Manager">Manager</option>
+                                            <option value="Senior Manager">Senior Manager</option>
+                                            <option value="Deputy">Deputy</option>
+                                            <option value="Region">Region</option>
+                                            <option value="General Manager">General Manager</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="divisi" class="form-label required">Divisi</label>
+                                        <select class="form-select" id="divisi" required>
+                                            <option value="" selected disabled>Pilih Divisi</option>
+                                            <option value="HCC">HCC</option>
+                                            <option value="INA">INA</option>
+                                            <option value="FRM">FRM</option>
+                                            <option value="PLM">PLM</option>
+                                            <option value="SCI">CSI</option>
+                                            <option value="SBD">SBD</option>
+                                            <option value="MBS">MBS</option>
+                                            <option value="OPR1">OPR1</option>
+                                            <option value="OPR2">OPR2</option>
+                                            <option value="OPS">OPS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Section 2: Penilaian Leadership -->
+                            <div class="mb-5">
+                                <h3 class="section-title">Penilaian Leadership</h3>
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <label for="customerFocus" class="form-label required">Customer Focus</label>
+                                        <input type="number" class="form-control rating-input" id="customerFocus" 
+                                               min="1" max="5" required>
+                                        <div class="rating-hint">Masukkan nilai 1-5</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label for="organizationCapabilities" class="form-label required">Organization Capabilities</label>
+                                        <input type="number" class="form-control rating-input" id="organizationCapabilities" 
+                                               min="1" max="5" required>
+                                        <div class="rating-hint">Masukkan nilai 1-5</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <label for="managingDiversity" class="form-label required">Managing Diversity</label>
+                                        <input type="number" class="form-control rating-input" id="managingDiversity" 
+                                               min="1" max="5" required>
+                                        <div class="rating-hint">Masukkan nilai 1-5</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label for="drivingExecution" class="form-label required">Driving Execution</label>
+                                        <input type="number" class="form-control rating-input" id="drivingExecution" 
+                                               min="1" max="5" required>
+                                        <div class="rating-hint">Masukkan nilai 1-5</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Section 3: Penilaian Budaya Perusahaan -->
+                            <div class="mb-5">
+                                <h3 class="section-title">Penilaian Budaya Perusahaan</h3>
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <label for="nilaiSolid" class="form-label required">Nilai Solid</label>
+                                        <input type="number" class="form-control rating-input" id="nilaiSolid" 
+                                               min="1" max="5" required>
+                                        <div class="rating-hint">Masukkan nilai 1-5</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label for="nilaiInovasi" class="form-label required">Nilai Inovasi</label>
+                                        <input type="number" class="form-control rating-input" id="nilaiInovasi" 
+                                               min="1" max="5" required>
+                                        <div class="rating-hint">Masukkan nilai 1-5</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <label for="nilaiAdaptif" class="form-label required">Nilai Adaptif</label>
+                                        <input type="number" class="form-control rating-input" id="nilaiAdaptif" 
+                                               min="1" max="5" required>
+                                        <div class="rating-hint">Masukkan nilai 1-5</div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label for="nilaiProfesional" class="form-label required">Nilai Profesional</label>
+                                        <input type="number" class="form-control rating-input" id="nilaiProfesional" 
+                                               min="1" max="5" required>
+                                        <div class="rating-hint">Masukkan nilai 1-5</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg btn-submit">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Penilaian
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Success -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="successModalLabel"><i class="fas fa-check-circle me-2"></i>Berhasil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-check-circle text-success mb-3" style="font-size: 3rem;"></i>
+                    <h4>Data berhasil disimpan!</h4>
+                    <p class="mb-0">Terima kasih telah mengisi form penilaian.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle form submission
+            document.getElementById('penilaianForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validasi form
+                if (!validateForm()) {
+                    return;
+                }
+                
+                // Kirim data ke Google Apps Script
+                submitForm();
+            });
+            
+            // Validasi input angka 1-5
+            const numberInputs = document.querySelectorAll('input[type="number"]');
+            numberInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const value = parseInt(this.value);
+                    if (value < 1 || value > 5) {
+                        this.classList.add('is-invalid');
+                    } else {
+                        this.classList.remove('is-invalid');
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                    const value = parseInt(this.value);
+                    if (value >= 1 && value <= 5) {
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            });
+        });
+        
+        // Validasi form
+        function validateForm() {
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+                
+                // Validasi khusus untuk input angka
+                if (field.type === 'number') {
+                    const value = parseInt(field.value);
+                    if (value < 1 || value > 5) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                }
+            });
+            
+            return isValid;
+        }
+        
+        // Kirim data ke Google Apps Script
+
+        // Kirim data ke Google Apps Script
+        function submitForm() {
+            // URL Google Apps Script Web App
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzNG8FWyDTRAbT32FFrlI5AXDXw_O5XSLXlplV8351Zd6uAHQLJcCy1N7PFm3xNMmY/exec';
+            
+            // Tampilkan loading state
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Mengirim...';
+            submitBtn.disabled = true;
+            
+            // Siapkan data
+            const formData = {
+                nama: document.getElementById('nama').value,
+                npp: document.getElementById('npp').value,
+                jabatan: document.getElementById('jabatan').value,
+                divisi: document.getElementById('divisi').value,
+                customerFocus: document.getElementById('customerFocus').value,
+                organizationCapabilities: document.getElementById('organizationCapabilities').value,
+                managingDiversity: document.getElementById('managingDiversity').value,
+                drivingExecution: document.getElementById('drivingExecution').value,
+                nilaiSolid: document.getElementById('nilaiSolid').value,
+                nilaiInovasi: document.getElementById('nilaiInovasi').value,
+                nilaiAdaptif: document.getElementById('nilaiAdaptif').value,
+                nilaiProfesional: document.getElementById('nilaiProfesional').value
+            };
+            
+            // Kirim request dengan mode 'no-cors' dan method POST
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                // Karena mode 'no-cors', kita tidak bisa membaca response
+                // Tapi data tetap akan terkirim ke Google Sheets
+                
+                // Tampilkan modal sukses
+                const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                successModal.show();
+                
+                // Reset form
+                document.getElementById('penilaianForm').reset();
+                
+                // Reset button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan saat mengirim data. Silakan coba lagi.');
+                
+                // Reset button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+
+    </script>
+</body>
+</html>
