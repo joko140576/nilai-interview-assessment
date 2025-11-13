@@ -1,0 +1,86 @@
+function doPost(e) {
+  try {
+    // Buka spreadsheet
+    const sheetId = '1gGyHNTFUTobt4Qq39r9UwtPIjPSBZdh6fhFmNej0zqk'; // Ganti dengan ID spreadsheet Anda
+    const sheet = SpreadsheetApp.openById(sheetId).getActiveSheet();
+    
+    // Dapatkan data dari form
+    const data = e.postData.contents ? JSON.parse(e.postData.contents) : e.parameter;
+    
+    // Siapkan data untuk disimpan
+    const timestamp = new Date();
+    const rowData = [
+      timestamp,
+      data.nama || '',
+      data.npp || '',
+      data.jabatan || '',
+      data.divisi || '',
+      parseInt(data.customerFocus) || 0,
+      parseInt(data.organizationCapabilities) || 0,
+      parseInt(data.managingDiversity) || 0,
+      parseInt(data.drivingExecution) || 0,
+      parseInt(data.nilaiSolid) || 0,
+      parseInt(data.nilaiInovasi) || 0,
+      parseInt(data.nilaiAdaptif) || 0,
+      parseInt(data.nilaiProfesional) || 0
+    ];
+    
+    // Tambahkan data ke spreadsheet
+    sheet.appendRow(rowData);
+    
+    // Kirim respons dengan header CORS
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        result: 'success',
+        message: 'Data berhasil disimpan',
+        timestamp: timestamp
+      }))
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeaders({
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      
+  } catch (error) {
+    // Kirim respons error dengan header CORS
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        result: 'error',
+        error: error.toString()
+      }))
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeaders({
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+  }
+}
+
+function doGet(e) {
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      message: 'Form Penilaian Karyawan API',
+      status: 'active'
+    }))
+    .setMimeType(ContentService.MimeType.JSON)
+    .setHeaders({
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type'
+    });
+}
+
+// Fungsi khusus untuk handle OPTIONS request (preflight CORS)
+function doOptions() {
+  return ContentService
+    .createTextOutput(JSON.stringify({}))
+    .setMimeType(ContentService.MimeType.JSON)
+    .setHeaders({
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '86400'
+    });
+}
